@@ -57,7 +57,6 @@ func _physics_process(delta: float) -> void:
 ```
 # Character Skeleton
 The next step is to import you character mesh, with all the animations that go with it. You'll need to save all your animations as separate files.
-![image](https://github.com/user-attachments/assets/39bfb33b-ea6c-4d56-b9ad-f832c9b493f6)
 
 You can then add it to your character scene, and fill the character's properties with the the skeleton and animation player.
 ![image](https://github.com/user-attachments/assets/e0b79788-7b2c-4668-8c43-7345e27081af)
