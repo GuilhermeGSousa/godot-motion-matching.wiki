@@ -30,7 +30,7 @@ func _input(event: InputEvent) -> void:
 ```
 
 ## AI Movement
-```
+```gdscript
 extends Node3D
 
 @export var character : MMCharacter
