@@ -57,3 +57,64 @@ func _physics_process(delta: float) -> void:
 ```
 
 At this point, you should have a character capsule, able to move around your level. Now onto animating your character!
+
+# Animating your character
+
+## Importing Animations
+For motion matching to work it requires both a skeleton, and animation containing root motion for it.
+
+Often times, glb, gltf and other pack multiple animations in a single file. Since this extension requires animations to be exported a individual files, this extension also includes an import plugin that allows you to define a directory to export animations to, as individual files. You can set this directory here.
+
+![image](https://github.com/user-attachments/assets/c6553c31-28a9-4a04-9f16-6723b7e96b43)
+
+Once you have imported your skeleton and its animation data, you can now add it as a child node of your character.
+
+## Setting up the Motion Matching Animation Library
+
+The next step is to setup your motion matching library! This is the resource that holds all your libraries, as well as the motion matching features that will be used to select animation.
+You should first create a `MMAnimationLibrary`:
+
+![image](https://github.com/user-attachments/assets/a1d37453-06e3-4051-bc5f-4f0deae70f35)
+
+You can now use the animation player's editor to add both your `MMAnimationLibrary` to your animation player, and all your animations to your `MMAnimationLibrary`.
+
+![image](https://github.com/user-attachments/assets/f22f9eba-1d76-44d2-892a-00c31d51edd6)
+![image](https://github.com/user-attachments/assets/0a6c18f3-f20d-4d8f-93f1-080455cd476a)
+
+### Setting up Motion Matching Features
+These features define how animations from you MMAnimationLibrary are selected. Let's start with a `MMTrajectory`, that is used to select animation based on your character's future trajectory. 
+- *Past/Future delta time*: time used to sample the trajectory
+- *Past/Future frames*: number of trajectory points used for selection
+
+For motion matching to work well, your character's generated trajectories should be similar to those computed from your features. This might require some tuning, but here are some tips:
+- The trajectory's delta time and point count should be identical to the one used on your feature (this is planned to be automated away soon).
+
+You should also set your sampling rate to something sensible to your dataset size. Lower sampling crates will create more animation points to select from, at the cost of selection performance.
+
+### Baking Motion Matching Features
+Baking is the process of computing all the features for your animations, so that they can be use at runtime for selection. To bake your animation library, select your character node. The Motion Matching editor should show up, as well as your motion matching library in its drop-down menu.
+
+![image](https://github.com/user-attachments/assets/56257293-8ee9-4fd4-9876-83a1b3bbdff5)
+
+You can press the bake button to compute your features. You can make sure your data was generated correctly by using this editor to visualize the features computed from your animations! Here's a visualization of the trajectory feature.
+
+![image](https://github.com/user-attachments/assets/f497be6a-1fd0-4fc5-957d-bd119b2a389f)
+
+## Setting up the Animation tree
+
+You should now add an AnimationPlayer and AnimationTree to your character scene. You can set the AnimationTree to use the AnimationPlayer, and set the AnimationTree on the character node. Your character tree should now look something like this. I've also included a capsule collider, and a RootMotionView for debug purposes.
+
+![image](https://github.com/user-attachments/assets/19f6c3c5-b21c-4239-93d3-d48cf0abf52e)
+
+For the purposes of this demo, I will use only once state to define my character's motion. Note that you could very well use two or more states (like "Idle" and "Walk"), as using two gives me more control over what animations can be selected at any given time. 
+
+The state we added to the AnimationTree must be a blend tree, and will serve to hold our motion matching node. Here's what that looks like.
+
+![image](https://github.com/user-attachments/assets/6fcfe57c-f906-4cb7-838e-60cf0be554e2)
+![image](https://github.com/user-attachments/assets/02a1e7e8-bcc5-4cc0-b0a3-40cc2899b83f)
+
+On the motion matching node, you should now be able to select the animation library you created previously!
+
+![image](https://github.com/user-attachments/assets/5c25ce65-6e58-4e71-a9f8-1eaeaf865c25)
+
+At this point, your character is all set to be animated using motion matching!
